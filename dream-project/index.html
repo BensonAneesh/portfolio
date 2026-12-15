@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DREAM — an experimental concept exploring lucid-dream awareness through neuroscience and wearable technology.">
+<title>DREAM | Explore the Dream State</title>
+<style>
+:root {
+  --bg:#070b19; --panel:#101a30; --cyan:#66edff;
+  --purple:#a78bfa; --text:#f5f7ff; --muted:#aab7d0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.65;
+ overflow-x:hidden
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:radial-gradient(ellipse at 80% 10%,#25346a66,transparent 40%),
+ radial-gradient(ellipse at 10% 60%,#39216a44,transparent 40%);
+}
+.container{width:min(1120px,90%);margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:8px;color:var(--cyan);font-size:23px}
+nav a{color:var(--muted);text-decoration:none;margin-left:23px;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:30px;padding:55px 0
+}
+.tag{color:var(--cyan);letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(55px,8vw,100px);line-height:.98;letter-spacing:-5px;margin:22px 0}
+.gradient{
+ background:linear-gradient(100deg,var(--cyan),var(--purple));
+ color:transparent;background-clip:text
+}
+.lead{color:var(--muted);font-size:18px;max-width:570px}
+.button{
+ display:inline-block;margin-top:24px;padding:13px 22px;border-radius:30px;
+ text-decoration:none;font-weight:bold;color:#07101d;
+ background:linear-gradient(100deg,var(--cyan),var(--purple));
+}
+.button.secondary{background:transparent;color:var(--cyan);border:1px solid #66edff66;margin-left:10px}
+.visual{display:grid;place-items:center;min-height:390px;position:relative}
+.planet{
+ width:min(320px,70vw);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#eaffff,#5be6ff 8%,#4659b9 30%,#171a43 65%,#090d1d 75%);
+ box-shadow:0 0 80px #53dfff55,inset -30px -35px 55px #030615;
+ position:relative;animation:float 6s ease-in-out infinite
+}
+.planet:before,.planet:after{
+ content:"";position:absolute;inset:-30px;border:1px solid #69eaff99;
+ border-radius:50%;transform:rotate(-25deg) scaleY(.35)
+}
+.planet:after{inset:-60px;transform:rotate(35deg) scaleY(.28);border-color:#a78bfa88}
+@keyframes float{50%{transform:translateY(-15px)}}
+.orbit-label{position:absolute;bottom:15px;color:var(--cyan);font-size:12px;letter-spacing:3px}
+section{padding:85px 0;border-top:1px solid #ffffff12}
+.kicker{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:bold}
+h2{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:12px 0 18px}
+.description{color:var(--muted);max-width:730px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.card{
+ background:linear-gradient(145deg,#14213a,#0c1428);
+ border:1px solid #8ceeff24;border-radius:18px;padding:25px;
+ transition:.3s
+}
+.card:hover{transform:translateY(-6px);border-color:#66edff88}
+.card .number{color:var(--cyan);font-size:12px;letter-spacing:3px}
+.card h3{font-size:21px}
+.card p{color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.step{padding:20px;border-left:2px solid var(--cyan);background:#ffffff08}
+.step p{color:var(--muted);font-size:14px}
+.banner{
+ padding:45px;border:1px solid #8d8aff55;border-radius:22px;
+ background:linear-gradient(120deg,#15264b,#171333)
+}
+footer{padding:35px 0;color:var(--muted);font-size:13px;border-top:1px solid #ffffff18}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;padding-top:50px}
+ .visual{min-height:340px}
+ .cards{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ nav a{margin-left:10px;font-size:12px}
+}
+@media(max-width:430px){.steps{grid-template-columns:1fr}nav a{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+ <div class="logo">DREAM</div>
+ <div>
+  <a href="#about">ABOUT</a>
+  <a href="#technology">TECHNOLOGY</a>
+  <a href="#vision">VISION</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div>
+  <div class="tag">THE FUTURE OF DREAM RESEARCH</div>
+  <h1>EXPLORE THE<br><span class="gradient">DREAM STATE.</span></h1>
+  <p class="lead">
+   What if technology could help us become aware inside our dreams?
+   DREAM is an experimental concept combining neuroscience,
+   wearable electronics and artificial intelligence.
+  </p>
+  <a class="button" href="#about">DISCOVER DREAM ↗</a>
+  <a class="button secondary" href="#technology">THE TECHNOLOGY</a>
+ </div>
+ <div class="visual">
+  <div class="planet"></div>
+  <div class="orbit-label">SLEEP • SIGNALS • AWARENESS</div>
+ </div>
+</header>
+
+<section id="about">
+ <div class="kicker">01 / THE IDEA</div>
+ <h2>What is <span class="gradient">DREAM?</span></h2>
+ <p class="description">
+  DREAM is a proposed wearable research platform exploring whether
+  sleep monitoring and personalized audio cues can support lucid-dream
+  awareness. Its long-term vision is to investigate how people might
+  recognize that they are dreaming while remaining asleep.
+ </p>
+ <div class="cards">
+  <article class="card">
+   <div class="number">01 — SENSING</div>
+   <h3>Understand sleep</h3>
+   <p>Explore EEG and other sensor signals to estimate sleep stages
+   and identify possible research windows.</p>
+  </article>
+  <article class="card">
+   <div class="number">02 — PROMPTING</div>
+   <h3>Personalized audio</h3>
+   <p>Study familiar sounds and recorded reminders as gentle cues
+   that may influence dream recall or awareness.</p>
+  </article>
+  <article class="card">
+   <div class="number">03 — ADAPTATION</div>
+   <h3>Intelligent feedback</h3>
+   <p>Explore adaptive software that monitors sleep continuity
+   and reduces or stops cues if disruption is detected.</p>
+  </article>
+ </div>
+</section>
+
+<section id="technology">
+ <div class="kicker">02 / THE TECHNOLOGY</div>
+ <h2>How might it <span class="gradient">work?</span></h2>
+ <p class="description">A possible research workflow, built around sensing,
+ carefully timed cues and learning from results.</p>
+ <div class="steps">
+  <div class="step"><b>01. PREPARE</b><p>Choose familiar audio or record a reminder before sleep.</p></div>
+  <div class="step"><b>02. MONITOR</b><p>Collect sleep-related signals using wearable sensors.</p></div>
+  <div class="step"><b>03. PROMPT</b><p>Investigate gentle cues during suitable sleep periods.</p></div>
+  <div class="step"><b>04. LEARN</b><p>Compare morning dream reports with recorded data.</p></div>
+ </div>
+</section>
+
+<section id="vision">
+ <div class="kicker">03 / THE BIGGER VISION</div>
+ <h2>Where neuroscience meets <span class="gradient">engineering.</span></h2>
+ <p class="description">
+ DREAM connects ideas from electronics and communication engineering,
+ biosignal processing, embedded systems, artificial intelligence
+ and sleep science.
+ </p>
+ <div class="cards">
+  <article class="card"><h3>ECE & Sensors</h3><p>Wearable electronics, EEG acquisition and embedded devices.</p></article>
+  <article class="card"><h3>AI & Signal Analysis</h3><p>Software to study patterns in sleep-related signals.</p></article>
+  <article class="card"><h3>Neuroscience</h3><p>Research into sleep, dreaming and metacognitive awareness.</p></article>
+ </div>
+</section>
+
+<section>
+ <div class="banner">
+  <div class="kicker">04 / THE QUESTION</div>
+  <h2>Could we explore the dream state in a new way?</h2>
+  <p class="description">
+   DREAM is an invitation to explore that question through responsible
+   engineering, collaboration and scientific research.
+  </p>
+  <a class="button" href="#about">EXPLORE THE CONCEPT ↗</a>
+ </div>
+</section>
+
+<footer>
+ <p>© <span id="year"></span> DREAM — Independent Concept Project</p>
+ <p>Early-stage research concept. Not a medical device. No proven ability
+ to control dreams or activate logical thinking during sleep is claimed.
+ Brain stimulation, if ever investigated, requires qualified research
+ and clinical supervision.</p>
+</footer>
+</div>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
