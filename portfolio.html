@@ -5,170 +5,228 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Benson Aneesh | Portfolio</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            color-scheme: dark;
+            --background: #050914;
+            --surface: rgba(15, 23, 42, 0.74);
+            --line: rgba(148, 163, 184, 0.18);
+            --text: #edf5ff;
+            --muted: #9aabc2;
+            --cyan: #67e8f9;
+            --blue: #818cf8;
         }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(180deg, #0a0a0a 0%, #111827 100%);
-            color: #e5e7eb;
-            line-height: 1.7;
+            margin: 0;
             min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 82% 9%, rgba(79, 70, 229, 0.2), transparent 34rem),
+                radial-gradient(ellipse at 8% 35%, rgba(6, 182, 212, 0.12), transparent 30rem),
+                var(--background);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
         }
 
+        body::before {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            background-image: linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+            background-size: 48px 48px;
+            content: "";
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
+            pointer-events: none;
+        }
+
+        .page { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
         header {
-            text-align: center;
-            padding: 90px 20px 50px;
+            position: relative;
+            display: grid;
+            min-height: 430px;
+            align-content: center;
+            padding: 78px 0 58px;
+        }
+
+        .eyebrow, .section-label {
+            color: var(--cyan);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
         }
 
         header h1 {
-            font-size: 3.2rem;
-            font-weight: 300;
-            letter-spacing: 5px;
-            color: #f9fafb;
+            max-width: 800px;
+            margin: 14px 0 12px;
+            font-size: clamp(3rem, 9vw, 6.7rem);
+            font-weight: 750;
+            letter-spacing: -0.07em;
+            line-height: 0.98;
         }
 
         header h1 span {
-            font-weight: 600;
-            color: #60a5fa;
+            color: transparent;
+            background: linear-gradient(100deg, var(--cyan), var(--blue));
+            background-clip: text;
+            -webkit-background-clip: text;
         }
 
         header p {
-            margin-top: 14px;
-            color: #9ca3af;
-            font-size: 1.15rem;
+            max-width: 610px;
+            margin: 8px 0 25px;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2.5vw, 1.28rem);
         }
 
+        .hero-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .hero-links a {
+            padding: 10px 17px;
+            border: 1px solid rgba(103, 232, 249, 0.4);
+            border-radius: 999px;
+            color: var(--cyan);
+            font-size: 0.92rem;
+            font-weight: 650;
+            text-decoration: none;
+            transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+        }
+
+        .hero-links a:first-child {
+            border-color: transparent;
+            color: #07111c;
+            background: linear-gradient(100deg, var(--cyan), #a5b4fc);
+        }
+
+        .hero-links a:hover { transform: translateY(-2px); background-color: rgba(103, 232, 249, 0.1); }
+        .hero-links a:first-child:hover { background: linear-gradient(100deg, #a5f3fc, #c7d2fe); }
+
         nav {
-            text-align: center;
-            margin-bottom: 60px;
+            position: sticky;
+            z-index: 2;
+            top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto 70px;
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(5, 9, 20, 0.78);
+            backdrop-filter: blur(16px);
         }
 
         nav a {
-            color: #d1d5db;
+            padding: 7px 14px;
+            border-radius: 999px;
+            color: #c3d0e2;
+            font-size: 0.9rem;
             text-decoration: none;
-            margin: 0 18px;
-            font-size: 1rem;
-            transition: all 0.3s;
-            position: relative;
+            transition: color 180ms ease, background 180ms ease;
         }
 
-        nav a:hover {
-            color: #60a5fa;
-        }
+        nav a:hover, nav a:focus-visible { color: var(--cyan); background: rgba(103, 232, 249, 0.09); }
 
         section {
-            max-width: 850px;
-            margin: 0 auto 70px;
-            padding: 0 20px;
+            max-width: 900px;
+            margin: 0 auto 76px;
+            padding: 0 4px;
+            scroll-margin-top: 105px;
         }
 
         section h2 {
-            font-size: 1.9rem;
-            margin-bottom: 25px;
-            color: #f3f4f6;
-            border-left: 4px solid #60a5fa;
-            padding-left: 15px;
+            margin: 7px 0 22px;
+            color: var(--text);
+            font-size: clamp(1.8rem, 4vw, 2.3rem);
+            letter-spacing: -0.04em;
         }
 
-        .about p {
-            color: #d1d5db;
-            font-size: 1.1rem;
-            margin-bottom: 14px;
-        }
+        .about p { max-width: 780px; margin: 0 0 14px; color: #c4d0e0; font-size: 1.08rem; }
 
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        .skills { display: flex; flex-wrap: wrap; gap: 11px; }
 
         .skill {
-            background: #1f2937;
-            padding: 9px 18px;
-            border-radius: 30px;
-            font-size: 0.95rem;
-            border: 1px solid #374151;
-            color: #e5e7eb;
-            transition: all 0.3s;
+            padding: 8px 15px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: #cbd8e8;
+            background: rgba(15, 23, 42, 0.58);
+            font-size: 0.92rem;
+            transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
         }
 
-        .skill:hover {
-            border-color: #60a5fa;
-            color: #60a5fa;
-        }
+        .skill:hover { transform: translateY(-2px); border-color: rgba(103, 232, 249, 0.6); color: var(--cyan); }
 
-        .projects {
-            display: grid;
-            gap: 22px;
-        }
+        .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
         .project-card {
-            background: #111827;
-            padding: 24px;
-            border-radius: 14px;
-            border: 1px solid #1f2937;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
             display: block;
+            min-height: 170px;
+            padding: 23px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
             color: inherit;
-        }
-
-        .project-card:hover {
-            border-color: #60a5fa;
-            transform: translateY(-4px);
-            background: #1f2937;
-        }
-
-        .project-card h3 {
-            margin-bottom: 10px;
-            color: #60a5fa;
-            font-size: 1.25rem;
-        }
-
-        .project-card p {
-            color: #9ca3af;
-            font-size: 0.98rem;
-        }
-
-        .contact a {
-            color: #60a5fa;
+            background: linear-gradient(145deg, rgba(20, 32, 54, 0.88), var(--surface));
             text-decoration: none;
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
         }
 
-        .contact a:hover {
-            text-decoration: underline;
+        .project-card:hover, .project-card:focus-visible {
+            transform: translateY(-4px);
+            border-color: rgba(103, 232, 249, 0.58);
+            box-shadow: 0 14px 40px rgba(8, 145, 178, 0.1);
+            outline: none;
         }
+
+        .project-card h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1.18rem; }
+        .project-card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+        .contact a { color: var(--cyan); text-decoration: none; }
+        .contact a:hover { text-decoration: underline; }
 
         footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: #6b7280;
+            margin-top: 54px;
+            padding: 25px 0 34px;
+            border-top: 1px solid var(--line);
+            color: #73839c;
             font-size: 0.9rem;
-            border-top: 1px solid #1f2937;
-            margin-top: 40px;
+            text-align: center;
         }
 
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 2.3rem;
-            }
-            nav a {
-                margin: 0 10px;
-                font-size: 0.95rem;
-            }
+        @media (max-width: 640px) {
+            .page { width: min(100% - 28px, 1080px); }
+            header { min-height: 370px; padding-top: 60px; }
+            nav { gap: 0; margin-bottom: 54px; }
+            nav a { padding: 7px 9px; font-size: 0.8rem; }
+            .projects { grid-template-columns: 1fr; }
+            .project-card { min-height: 145px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
 <body>
 
+    <main class="page">
     <header>
+        <div class="eyebrow">Portfolio / Robotics / Artificial Intelligence</div>
         <h1>BENSON <span>ANEESH</span></h1>
-        <p>12th Grade CS Student | Robotics & AI Enthusiast</p>
+        <p>Benson Aneesh — building ideas at the intersection of robotics, AI, and creative technology.</p>
+        <div class="hero-links">
+            <a href="#projects">Explore projects ↘</a>
+            <a href="#contact">Get in touch</a>
+        </div>
     </header>
 
     <nav>
@@ -179,10 +237,10 @@
     </nav>
 
     <section id="about" class="about">
+        <div class="section-label">01 / About</div>
         <h2>About Me</h2>
         <p>
-            I am a 12th-grade Computer Science student deeply interested in robotics, 
-            the connection between AI and the human brain, and building both software and hardware systems.
+            I am Benson Aneesh, deeply interested in robotics, the connection between AI and the human brain, and building both software and hardware systems.
         </p>
         <p>
             I enjoy creating practical ideas that combine technology with real-world impact. 
@@ -191,6 +249,7 @@
     </section>
 
     <section id="skills">
+        <div class="section-label">02 / Capabilities</div>
         <h2>Skills</h2>
         <div class="skills">
             <div class="skill">Python (Beginner)</div>
@@ -205,6 +264,7 @@
     </section>
 
     <section id="projects">
+        <div class="section-label">03 / Selected concepts</div>
         <h2>Projects & Future Ideas</h2>
         <div class="projects">
 
@@ -227,6 +287,7 @@
     </section>
 
     <section id="contact" class="contact">
+        <div class="section-label">04 / Connect</div>
         <h2>Contact</h2>
         <p>Email: <a href="mailto:bensonaneesh61@gmail.com">bensonaneesh61@gmail.com</a></p>
         <p>GitHub: <a href="https://github.com/BensonAneesh" target="_blank">BensonAneesh</a></p>
@@ -235,6 +296,7 @@
     <footer>
         <p>© 2026 Benson Aneesh. Built with curiosity & passion.</p>
     </footer>
+    </main>
 
 </body>
 </html>
